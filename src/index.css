@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  --bg: #f2f2f7;
+  --panel: rgba(255, 255, 255, 0.72);
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-muted: rgba(255, 255, 255, 0.82);
+  --text: #111111;
+  --muted: #6d6d72;
+  --line: #e5e5ea;
+  --accent: #007aff;
+  font-family: 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --panel: rgba(24, 27, 34, 0.78);
+  --surface: rgba(28, 32, 40, 0.92);
+  --surface-muted: rgba(33, 37, 46, 0.84);
+  --text: #f5f7fb;
+  --muted: #a5adba;
+  --line: #2a3040;
+  --accent: #4da3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body,
+input,
+textarea,
+button {
+  font-family: 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  border: 0;
+}
+
+#root {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
