@@ -1,73 +1,111 @@
-# React + TypeScript + Vite
+# Digi Card
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Digi Card is a mobile-first digital business card app built with React, TypeScript, Vite, and Capacitor. It lets you create a wallet of branded QR cards for your social profiles, website, and contact details, then share them full-screen or export them as images.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create digital cards for LinkedIn, Instagram, Facebook, TikTok, GitHub, Website, and Contact
+- Generate QR codes for each card, including a vCard-style contact card
+- Upload a profile photo and adjust framing inside the app
+- Choose which cards appear in the wallet
+- Export and import backups as JSON
+- Save everything locally on-device
+- Install as a PWA in the browser
+- Ship as an Android app with Capacitor
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- `vite-plugin-pwa`
+- Capacitor Android
+- `qrcode.react`
 
-## Expanding the ESLint configuration
+## Included APK
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+An Android build is included in the project root:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [`digi-card.apk`](/D:/Passion%20Projects/Jonathan%20Cards%20App/personal-cards-app/digi-card.apk)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+You can install that APK directly on an Android device for quick testing or demo use.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Local development
+
+### Requirements
+
+- Node.js 20+
+- npm
+- Android Studio if you want to run or rebuild the native Android app
+
+### Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Start the web app
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### Build production web assets
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+## Android workflow
+
+The project already contains an `android/` Capacitor app.
+
+### Sync web assets into Android
+
+```bash
+npx cap sync android
+```
+
+### Open the Android project
+
+```bash
+npx cap open android
+```
+
+From Android Studio you can run the app on an emulator/device or create a signed APK/AAB.
+
+## How the app is organized
+
+```text
+src/
+  components/   UI panels for wallet, editor, and preview
+  hooks/        App state and persistence logic
+  data/         Card templates and theme definitions
+  utils/        QR/link/download helpers
+android/        Capacitor Android project
+public/         PWA icons and static assets
+```
+
+## Key behavior
+
+- Card data is stored in `localStorage`
+- Appearance mode supports `light`, `dark`, and `auto`
+- PWA support is enabled with offline-friendly caching
+- Backup export creates a JSON file you can re-import later
+- The contact card uses your saved profile details to generate a scannable contact QR
+
+## Project identity
+
+- App name: `Digi Card`
+- Capacitor app id: `com.digicard.app`
+
+## Notes
+
+- Browser/app storage clearing will remove saved local data unless you exported a backup
+- The included APK is convenient for testing, but for store release you should rebuild and sign a fresh production artifact
